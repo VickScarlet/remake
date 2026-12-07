@@ -11,6 +11,7 @@
     "build:web": "pnpm --filter @remake/web build",
     "build:bili": "pnpm --filter @remake/web build:bili",
     "build:data": "pnpm --filter @remake/data build",
+    "build:compress": "pnpm --filter @remake/data build:compress",
     "preview": "pnpm --filter @remake/web preview",
     "start": "pnpm --filter @syaroio/remake start",
     "lint": "bunx --bun eslint",
