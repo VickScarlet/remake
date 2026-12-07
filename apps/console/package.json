@@ -1,8 +1,29 @@
 {
     "name": "@syaroio/remake",
     "type": "module",
-    "version": "3.0.4",
+    "version": "3.0.5",
     "author": "Vick Scarlet <vick@syaro.io>",
+    "license": "MIT",
+    "keywords": [
+        "cli",
+        "console",
+        "terminal",
+        "tui",
+        "cli-game",
+        "simulator",
+        "game",
+        "remake",
+        "liferestart",
+        "life-restart",
+        "life-restart-simulator",
+        "人生重开模拟器",
+        "人生重开",
+        "摸鱼",
+        "游戏",
+        "终端游戏",
+        "控制台游戏",
+        "命令行游戏"
+    ],
     "bin": {
         "remake": "dist/index.js"
     },

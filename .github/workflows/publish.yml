@@ -46,5 +46,6 @@ jobs:
 
       - name: 🚀 Publish
         run: |
+          cp LICENSE apps/console/
           cd apps/console
           npm publish --provenance --access public
