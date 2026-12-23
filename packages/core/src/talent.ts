@@ -191,7 +191,7 @@ export function trigger(
     const triggers: Talent['id'][] = []
     for (const talent of state.talents) {
         const { condition, max } = talents.get(talent)!
-        if (state.talentTriggers.get(talent) ?? 0 >= max) continue
+        if ((state.talentTriggers.get(talent) ?? 0) >= max) continue
         if (condition && !check(flatState, condition)) continue
         triggers.push(talent)
     }
