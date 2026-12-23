@@ -43,7 +43,7 @@ export const transformers = {
                     Math.max(pow, w.toString().split('.')[1]?.length || 0),
                 0,
             )
-            if (pow <= 1) continue
+            if (pow <= 0) continue
             const scale = 10 ** pow
             for (const item of level) item[1] = Math.floor(item[1] * scale)
         }
