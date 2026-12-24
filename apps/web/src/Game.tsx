@@ -39,7 +39,7 @@ const Saving = ({ active }: { active: boolean }) => (
 export function Game() {
     const [inited, init] = useInit()
     const saving = useWatcher()
-    useEffect(() => { if (!inited) init() }, [inited, init])
+    useEffect(() => { if (!inited) void init() }, [inited, init])
     if (!inited) return <Loading />
     return <><Container /><ToastContainer /><Saving active={saving} /></>
 }

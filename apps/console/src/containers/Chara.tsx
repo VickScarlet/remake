@@ -153,7 +153,7 @@ export function Chara() {
         } else {
             picker.unique()
         }
-    }, [characters, selected, unique])
+    }, [characters, selected, unique, picker])
     return (
         <Box flexDirection="column">
             <Box flexDirection="column" width={50}>

@@ -67,13 +67,12 @@ export const transformers = {
     },
     branch: (val?: any[]) => {
         if (!val) return
-        for (const key in val) {
-            const [condition, eventId] = val[key]!.split(':')
+        return val.map(item => {
+            const [condition, eventId] = item!.split(':')
             const event = Number(eventId)
             if (isNaN(event))
                 throw new Error(`Invalid event ID in branch: ${eventId}`)
-            val[key] = { condition, event }
-        }
-        return val
+            return { condition, event }
+        })
     },
 }

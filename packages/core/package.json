@@ -5,14 +5,14 @@
     "author": "Vick Scarlet <vick@syaro.io>",
     "main": "src/index.ts",
     "scripts": {
-        "lint": "bunx --bun eslint .",
+        "lint": "oxlint --type-aware .",
         "test": "bun test"
     },
     "dependencies": {
         "@remake/condition": "workspace:*",
         "@remake/data": "workspace:*",
         "@remake/vitex": "workspace:*",
-        "immer": "^11.2.14"
+        "immer": "^11.2.26"
     },
     "exports": {
         ".": {

@@ -5,7 +5,7 @@ const dataSplitRule = {
     test: /[\\/]packages[\\/]data[\\/]|@remake\/data/,
     priority: 40,
     name(id: string) {
-        const name = id.split(/[\/\\]/).pop()!
+        const name = id.split(/[/\\]/).pop()!
         const baseName = name.substring(0, name.lastIndexOf('.'))
         if (baseName && baseName !== 'index') return `data-${baseName}`
         return null

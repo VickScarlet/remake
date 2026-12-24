@@ -42,6 +42,11 @@ export function Alloc() {
             isActive,
         },
     )
+    const handleNext = () => {
+        if (left != 0) return // toastMsg('还有剩余点数未分配', 'alloc-toast')
+        const achievements = start()
+        toastAchvs(achievements)
+    }
     useInput(
         (input, key) => {
             if (input.toLowerCase() === 'r') return random()
@@ -61,11 +66,6 @@ export function Alloc() {
         },
         { isActive },
     )
-    const handleNext = () => {
-        if (left != 0) return // toastMsg('还有剩余点数未分配', 'alloc-toast')
-        const achievements = start()
-        toastAchvs(achievements)
-    }
     return (
         <Box flexDirection="column" gap={1} marginLeft={2}>
             <Box flexDirection="column">

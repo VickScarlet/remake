@@ -1,7 +1,7 @@
 {
     "name": "@syaroio/remake",
     "type": "module",
-    "version": "3.0.5",
+    "version": "3.0.6",
     "author": "Vick Scarlet <vick@syaro.io>",
     "license": "MIT",
     "keywords": [
@@ -38,20 +38,20 @@
         "dev": "bun --watch --watch-dir=src run src/index.tsx",
         "build": "bun build src/index.tsx --outdir dist --bundle --target=node",
         "start": "bun run src/index.tsx",
-        "lint": "bunx --bun eslint .",
+        "lint": "oxlint --type-aware .",
         "test": "bun test"
     },
     "devDependencies": {
         "@remake/data": "workspace:*",
         "@remake/hooks": "workspace:*",
         "@remake/vitex": "workspace:*",
-        "@types/node": "^26.6.11",
-        "@types/react": "^19.3.3",
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
         "ink": "^8.0.0",
         "ink-scroll-view": "^0.4.1",
-        "jotai": "^3.1.0",
+        "jotai": "^3.1.1",
         "react": "^19.3.1",
-        "react-devtools-core": "^8.0.0"
+        "react-devtools-core": "^8.0.1"
     },
     "files": [
         "dist"

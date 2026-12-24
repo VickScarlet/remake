@@ -87,7 +87,7 @@ export function GameContainer() {
         } else {
             focus.setFocus('main')
         }
-    }, [showEscape])
+    }, [showEscape, focus])
     useInput((_input, key) => {
         if (key.escape) setShowEscape(prev => !prev)
     })
@@ -115,7 +115,7 @@ export function GameContainer() {
 export function Game() {
     const [inited, init] = useInit()
     useEffect(() => {
-        if (!inited) init()
+        if (!inited) void init()
     }, [inited, init])
     if (!inited) return <Loading />
     return (

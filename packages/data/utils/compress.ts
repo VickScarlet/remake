@@ -19,6 +19,7 @@ async function process(inputPath: string, outputPath: string) {
     const match = file.match(/JSON\.parse\(\s*('(?:\\'|[^'])*')\s*\)/s)
     if (!match) return
     const raw = match[1]!
+    // oxlint-disable-next-line typescript/no-implied-eval
     const json = new Function(`return ${raw}`)() as string
     await Bun.write(outputPath, file.replace(raw, compress(json)))
 }

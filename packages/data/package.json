@@ -6,8 +6,9 @@
     "author": "Vick Scarlet <vick@syaro.io>",
     "scripts": {
         "build": "bunx --bun v-transform transform -t ts -w src -d dist \"**/[!~$]*.xlsx\" --map",
+        "build:json": "bunx --bun v-transform transform -t json -w src -d dist \"**/[!~$]*.xlsx\" --map",
         "build:compress": "bunx --bun v-transform transform -t ts -w src -d dist \"**/[!~$]*.xlsx\" --map && bun utils/compress.ts",
-        "lint": "bunx --bun eslint .",
+        "lint": "oxlint --type-aware .",
         "test": "bun test"
     },
     "exports": {

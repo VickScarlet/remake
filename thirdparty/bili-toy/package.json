@@ -5,6 +5,6 @@
     "main": "./index.ts",
     "author": "Vick Scarlet <vick@syaro.io>",
     "scripts": {
-        "lint": "bunx --bun eslint ."
+        "lint": "oxlint --type-aware ."
     }
 }

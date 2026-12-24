@@ -119,7 +119,7 @@ export const useNext = () => {
         if (endRef.current) throw new Error('Game state is already ended.')
         const { state: s, ...result } = next(state, profile)
         setState(s)
-        const { age, ...props } = s.props.current
+        const { age: _, ...props } = s.props.current
         const log = { ...result, props }
         setLogs(prev => [...prev, log])
         if (s.life <= 0) {

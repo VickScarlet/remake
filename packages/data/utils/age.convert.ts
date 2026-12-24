@@ -72,10 +72,10 @@ function findModeWeight(weights: WeightEvent[]): number {
 }
 function joinAge(age: number, levels: WeightEvent[][]): string {
     const final = []
-    for (const level in levels) {
+    for (const [level, item] of levels.entries()) {
         let temp: any[] = [age]
-        const suffix = Number(level) > 0 ? '|' + level : ''
-        for (const event of levels[level]!) {
+        const suffix = level > 0 ? '|' + level : ''
+        for (const event of item) {
             const weight = event.weight === 1 ? '' : '*' + event.weight
             const str = `${event.event}${weight}${suffix}`
             temp.push(str)
@@ -133,4 +133,4 @@ for (const line of lines) {
     const joined = joinAge(Number(age), [level0, ...leveled])
     mapped.push(joined)
 }
-Bun.write('./age.cache.csv', mapped.join('\n'))
+await Bun.write('./age.cache.csv', mapped.join('\n'))

@@ -9,7 +9,7 @@ export type Age = {
     readonly event: EventWithWeight[][]
 }
 // @vt-types-end
-function handleEvent(val: string | number): {
+function handleEvent(val: any): {
     event: EventWithWeight
     level: number
 } {

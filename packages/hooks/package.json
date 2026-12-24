@@ -5,7 +5,7 @@
     "author": "Vick Scarlet <vick@syaro.io>",
     "main": "./src/index.ts",
     "scripts": {
-        "lint": "bunx --bun eslint",
+        "lint": "oxlint --type-aware",
         "test": "bun test"
     },
     "dependencies": {
@@ -21,9 +21,7 @@
         "@happy-dom/global-registrator": "^20.14.6",
         "@testing-library/jest-dom": "^7.0.1",
         "@testing-library/react": "^16.3.3",
-        "@types/react": "^19.3.3",
-        "eslint-plugin-react": "^7.37.5",
-        "eslint-plugin-react-hooks": "^7.1.1"
+        "@types/react": "^19.3.4"
     },
     "exports": {
         ".": {
