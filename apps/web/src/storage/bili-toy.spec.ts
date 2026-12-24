@@ -1,4 +1,4 @@
-import { test, expect, describe } from 'vitest'
+import { expect, test, describe } from 'bun:test'
 import { talents, achievements, events } from '@remake/data'
 
 describe('Bili Toy Cloud Save Core', () => {

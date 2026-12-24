@@ -3,7 +3,7 @@
   "compilerOptions": {
     "lib": ["ESNext", "DOM"],
     "jsx": "react-jsx",
-    "types": ["react", "vite/client"],
+    "types": ["react", "vite/client", "bun"],
     "jsxImportSource": "react",
     "paths": {
       "@/*": ["./src/*"],

@@ -11,6 +11,9 @@
         "lint": "oxlint --type-aware .",
         "test": "bun test"
     },
+    "devDependencies": {
+        "@remake/condition": "workspace:*"
+    },
     "exports": {
         ".": {
             "types": "./src/index.ts",
