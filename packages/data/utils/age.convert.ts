@@ -2,8 +2,8 @@ const Row = 16
 const csv = await Bun.file('./age.csv').text()
 const lines = csv
     .split('\n')
-    .map(line => line.trim())
-    .filter(line => line.length > 0)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0)
 const mapped = [
     lines.shift()?.split(',').slice(0, Row).join(','),
     lines.shift()?.split(',').slice(0, Row).join(','),
@@ -34,7 +34,7 @@ function levelIt(items: WeightEvent[]): WeightEvent[][] {
         const gap = sortedLevels[i + 1]! - sortedLevels[i]!
         if (gap >= 3) {
             const modeWeight = findModeWeight(currentRounded)
-            const normalized = currentRounded.map(item => ({
+            const normalized = currentRounded.map((item) => ({
                 event: item.event,
                 weight: item.weight / modeWeight,
             }))
@@ -44,7 +44,7 @@ function levelIt(items: WeightEvent[]): WeightEvent[][] {
         }
     }
     const modeWeight = findModeWeight(currentRounded)
-    const normalized = currentRounded.map(item => ({
+    const normalized = currentRounded.map((item) => ({
         event: item.event,
         weight: item.weight / modeWeight,
     }))
@@ -114,7 +114,7 @@ function parseCsvLine(line: string): string[] {
 }
 
 for (const line of lines) {
-    const parts = parseCsvLine(line).filter(p => p.trim().length > 0)
+    const parts = parseCsvLine(line).filter((p) => p.trim().length > 0)
     const age = parts[0]
     const events = parts.slice(1)
     const level0 = []

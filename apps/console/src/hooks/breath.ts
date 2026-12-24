@@ -5,7 +5,7 @@ export function useBreath(interval = 1000) {
 
     useEffect(() => {
         const id = setInterval(() => {
-            setBreathing(prev => !prev)
+            setBreathing((prev) => !prev)
         }, interval)
         return () => clearInterval(id)
     }, [interval])

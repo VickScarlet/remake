@@ -15,8 +15,7 @@ const init: UserAllocation = {
 export const baseAllocAtom = atom<UserAllocation>({ ...init })
 export const allocAtom = atom<UserAllocation>({ ...init })
 
-const alloced = (alloc: UserAllocation) =>
-    Object.values(alloc).reduce((a, b) => a + b, 0)
+const alloced = (alloc: UserAllocation) => Object.values(alloc).reduce((a, b) => a + b, 0)
 
 export const useAllocReset = () => {
     const setBaseAlloc = useSetAtom(baseAllocAtom)
@@ -64,8 +63,7 @@ export const useAllocBefore = () => {
     const isPositive = total >= 0
     const limit = isClassic
         ? allocate
-        : Math.min(Math.ceil(Math.abs(total) / 2), allocate) *
-          (isPositive ? 1 : -1)
+        : Math.min(Math.ceil(Math.abs(total) / 2), allocate) * (isPositive ? 1 : -1)
     return { total, limit, isPositive, isClassic }
 }
 
@@ -75,7 +73,7 @@ export const useAllocator = () => {
     const setAlloc = useSetAtom(allocAtom)
     const allocator = useCallback(
         (key: keyof UserAllocation, value: number) => {
-            setAlloc(prev => {
+            setAlloc((prev) => {
                 const last = prev[key]
                 const left = total - alloced(prev) + last
                 const max = zoneFit(left, [0, limit])

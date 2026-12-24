@@ -18,8 +18,7 @@ export async function init() {
         await import('//s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js')
         /* @ts-ignore */
         const coreModule = await import('./lib/cloud-save-core.js')
-        window.ToyCloudSaveCore =
-            coreModule.ToyCloudSaveCore || coreModule.default || coreModule
+        window.ToyCloudSaveCore = coreModule.ToyCloudSaveCore || coreModule.default || coreModule
     } catch (error) {
         throw new Error('Failed to load Bili Toy SDK', { cause: error })
     }
@@ -47,10 +46,7 @@ export async function get(key: string): Promise<string | null> {
             return cloudData
         }
     } catch (error) {
-        console.error(
-            `[Bili Storage] 业务 Key '${key}' 云端拉取失败，降级使用本地档:`,
-            error,
-        )
+        console.error(`[Bili Storage] 业务 Key '${key}' 云端拉取失败，降级使用本地档:`, error)
     }
     return localData
 }
@@ -61,10 +57,7 @@ export async function set(key: string, value: string): Promise<boolean> {
     try {
         localStorage.setItem(localKey, value)
     } catch (localError) {
-        console.error(
-            `[Bili Storage] 本地 LocalStorage 写入崩溃（可能满 5MB 额度）:`,
-            localError,
-        )
+        console.error(`[Bili Storage] 本地 LocalStorage 写入崩溃（可能满 5MB 额度）:`, localError)
     }
 
     const cloud = getCloudInstance(key)

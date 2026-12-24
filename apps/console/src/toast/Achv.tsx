@@ -10,9 +10,9 @@ export function ToastAchvContainer() {
     const [achievements, setAchievements] = useState<number[]>([])
     useEffect(() => {
         const handleAdd = (id: number) => {
-            setAchievements(prev => [...prev, id])
+            setAchievements((prev) => [...prev, id])
             setTimeout(() => {
-                setAchievements(prev => prev.filter(t => t !== id))
+                setAchievements((prev) => prev.filter((t) => t !== id))
             }, 4000)
         }
 
@@ -31,7 +31,7 @@ export function ToastAchvContainer() {
             flexDirection="column"
             alignItems="center"
         >
-            {achievements.map(id => (
+            {achievements.map((id) => (
                 <Achievement key={id} id={id} />
             ))}
         </Box>

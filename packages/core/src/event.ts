@@ -5,11 +5,7 @@ import { check as checkCondition } from '@remake/condition'
 import type { TriggerResult } from './game'
 import { produce } from 'immer'
 
-export function check(
-    event: Event['id'],
-    state: GameState,
-    profile: ProfileState,
-) {
+export function check(event: Event['id'], state: GameState, profile: ProfileState) {
     const { include, exclude, NoRandom } = events.get(event)!
     if (NoRandom) return false
     const flatState = createFlatState(state, profile)
@@ -24,7 +20,7 @@ export function trigger(
     profile: ProfileState,
 ): TriggerResult<Event['id']> {
     const { effect, branch } = events.get(eventId)!
-    const newState = produce(state, draft => {
+    const newState = produce(state, (draft) => {
         draft.events.add(eventId)
         if (!effect) return
         if (effect.LIF) draft.life += effect.LIF

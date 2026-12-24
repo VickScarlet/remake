@@ -20,11 +20,7 @@ describe('Event', () => {
     }
 
     test('branch 10003:0 [玉佩]', () => {
-        const result = trigger(
-            10003,
-            createState(allocation, [1001, 1002, 1003]),
-            profile,
-        )
+        const result = trigger(10003, createState(allocation, [1001, 1002, 1003]), profile)
         expect(result.state.life).toBe(1)
         expect(result.state.events).toEqual(new Set([10003, 10004]))
         expect(result.triggers).toEqual([10003, 10004])

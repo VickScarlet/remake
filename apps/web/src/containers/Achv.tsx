@@ -14,9 +14,7 @@ export function AchievementItem({ id, colled }: AchievementProps) {
     return (
         <li className={`achievement grade-${grade} ${colled ? 'colled' : ''}`}>
             <span className="name">{hide && !colled ? '???' : name}</span>
-            <span className="description">
-                {hide && !colled ? '???' : description}
-            </span>
+            <span className="description">{hide && !colled ? '???' : description}</span>
         </li>
     )
 }
@@ -52,9 +50,7 @@ export function Achv() {
                     </div>
                     <div className={`grade-${gachv}`}>
                         <span className="title">已收集成就{stats.achv}个</span>
-                        <span className="value">
-                            {rates.achievement[jachv]}
-                        </span>
+                        <span className="value">{rates.achievement[jachv]}</span>
                     </div>
                     <div
                         className={`prg grade-${gevent}`}

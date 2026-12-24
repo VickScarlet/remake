@@ -4,7 +4,7 @@ import type { SpecialThanks } from '@remake/data'
 import { shuffle } from '@remake/vitex'
 import './Thanks.css'
 
-const groups = Map.groupBy(specialThanks, item => item.group)
+const groups = Map.groupBy(specialThanks, (item) => item.group)
 
 export function Person({ item }: { item: SpecialThanks }) {
     return (

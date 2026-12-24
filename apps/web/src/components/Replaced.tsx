@@ -12,7 +12,7 @@ export function Replaced({ id, chains }: TalentProps) {
             <li>
                 <Talent id={id} selected />
             </li>
-            {chains?.map(id => {
+            {chains?.map((id) => {
                 const talent = talents.get(id)
                 if (!talent) return null
                 return (

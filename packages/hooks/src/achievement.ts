@@ -18,7 +18,7 @@ export const useAchv = () => {
             if (ha == hb) return gb - ga
             return ha ? 1 : -1
         })
-        .map(id => ({ id, colled: o.has(id) }))
+        .map((id) => ({ id, colled: o.has(id) }))
     const stats = {
         times: profile.times,
         achv: profile.achievements.size,

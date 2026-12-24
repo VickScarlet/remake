@@ -8,10 +8,5 @@ export type STextProps = TextProps & {
 }
 
 export default function SText({ color, reverse, ...rest }: STextProps) {
-    return (
-        <Text
-            color={reverse ? colors.background : (color ?? colors.text)}
-            {...rest}
-        ></Text>
-    )
+    return <Text color={reverse ? colors.background : (color ?? colors.text)} {...rest}></Text>
 }

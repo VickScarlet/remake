@@ -81,8 +81,7 @@ export const useCharaSubmit = () => {
         (picked: CharaPick, rng?: RNG) => {
             let result
             if (picked.type === 'unique') {
-                if (!unique)
-                    throw new Error('Unique character not generated yet')
+                if (!unique) throw new Error('Unique character not generated yet')
                 result = startUnique(unique)
             } else {
                 result = startChara(picked.id)

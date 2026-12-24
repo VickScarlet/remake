@@ -39,8 +39,7 @@ export const transformers = {
             levels[i] ??= []
             const level = levels[i]!
             const pow = level.reduce(
-                (pow, [, w]) =>
-                    Math.max(pow, w.toString().split('.')[1]?.length || 0),
+                (pow, [, w]) => Math.max(pow, w.toString().split('.')[1]?.length || 0),
                 0,
             )
             if (pow <= 0) continue

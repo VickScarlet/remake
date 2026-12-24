@@ -7,6 +7,7 @@ on:
     paths:
       - 'apps/console/package.json'
   workflow_dispatch: {}
+
 permissions:
   contents: read
   id-token: write
@@ -17,8 +18,34 @@ jobs:
     steps:
       - name: 🛎️ Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: 🔍 Check version changed
+        id: check_version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual dispatch: proceeding to publish."
+            echo "should_publish=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          CURR_VER=$(jq -r .version apps/console/package.json)
+          PREV_VER=$(git show HEAD~1:apps/console/package.json 2>/dev/null | jq -r '.version // empty' || echo "")
+
+          echo "Previous version: ${PREV_VER:-none}"
+          echo "Current version:  $CURR_VER"
+
+          if [ "$CURR_VER" = "$PREV_VER" ]; then
+            echo "Version unchanged, skipping build and publish."
+            echo "should_publish=false" >> $GITHUB_OUTPUT
+          else
+            echo "Version changed, proceeding to build and publish."
+            echo "should_publish=true" >> $GITHUB_OUTPUT
+          fi
 
       - name: ⚙️ Setup Node.js
+        if: steps.check_version.outputs.should_publish == 'true'
         uses: actions/setup-node@v6
         with:
           node-version: latest
@@ -26,25 +53,31 @@ jobs:
           package-manager-cache: false
 
       - name: ⚙️ Setup Bun
+        if: steps.check_version.outputs.should_publish == 'true'
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
       - name: ⚙️ Setup pnpm
+        if: steps.check_version.outputs.should_publish == 'true'
         uses: pnpm/action-setup@v4
         with:
           version: latest
 
       - name: 📦 Install dependencies
+        if: steps.check_version.outputs.should_publish == 'true'
         run: pnpm install --frozen-lockfile
 
       - name: 🏗️ Build data
+        if: steps.check_version.outputs.should_publish == 'true'
         run: pnpm build:data
 
       - name: 🏗️ Build console
+        if: steps.check_version.outputs.should_publish == 'true'
         run: pnpm build:console
 
       - name: 🚀 Publish
+        if: steps.check_version.outputs.should_publish == 'true'
         run: |
           cp LICENSE apps/console/
           cd apps/console

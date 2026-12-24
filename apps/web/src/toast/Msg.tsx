@@ -6,12 +6,8 @@ export function ToastMsgContainer() {
     const { toasts, handlers } = useToaster({ duration: 1500 }, 'msg-toast')
     const { startPause, endPause, calculateOffset, updateHeight } = handlers
     return (
-        <div
-            className="msg-toast-container"
-            onMouseEnter={startPause}
-            onMouseLeave={endPause}
-        >
-            {toasts.map(toast => {
+        <div className="msg-toast-container" onMouseEnter={startPause} onMouseLeave={endPause}>
+            {toasts.map((toast) => {
                 const offset = calculateOffset(toast, {
                     reverseOrder: true,
                     gutter: 8,
@@ -20,7 +16,7 @@ export function ToastMsgContainer() {
                     <div
                         className={`toast-item ${toast.visible ? 'visible' : 'hidden'}`}
                         key={toast.id}
-                        ref={el => {
+                        ref={(el) => {
                             if (el && typeof toast.height !== 'number') {
                                 const height = el.getBoundingClientRect().height
                                 updateHeight(toast.id, height)
@@ -30,9 +26,7 @@ export function ToastMsgContainer() {
                             top: `${offset}px`,
                         }}
                     >
-                        {typeof toast.message == 'function'
-                            ? toast.message(toast)
-                            : toast.message}
+                        {typeof toast.message == 'function' ? toast.message(toast) : toast.message}
                     </div>
                 )
             })}

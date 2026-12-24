@@ -15,12 +15,7 @@ const banner = [
 ]
 
 type RGBColor = [number, number, number]
-function colorGradient(
-    pos: number,
-    total: number,
-    start: RGBColor,
-    end: RGBColor,
-) {
+function colorGradient(pos: number, total: number, start: RGBColor, end: RGBColor) {
     const ratio = pos / (total - 1 || 1)
     const r = Math.round(start[0] + (end[0] - start[0]) * ratio)
     const g = Math.round(start[1] + (end[1] - start[1]) * ratio)
@@ -28,7 +23,7 @@ function colorGradient(
     return `rgb(${r}, ${g}, ${b})`
 }
 
-const width = Math.max(...banner.map(line => line.length))
+const width = Math.max(...banner.map((line) => line.length))
 const sc: RGBColor = [83, 114, 223]
 const ec: RGBColor = [195, 103, 127]
 const dim = '═║╚╝╔╗'
@@ -55,13 +50,7 @@ function Banner() {
                     ))}
                 </Box>
             ))}
-            <Box
-                position="absolute"
-                right={0}
-                top={0}
-                overflow="hidden"
-                height={1}
-            >
+            <Box position="absolute" right={0} top={0} overflow="hidden" height={1}>
                 <Text bold color={colorGradient(0, width, sc, ec)} wrap="hard">
                     人生重开模拟器・
                 </Text>
@@ -103,11 +92,7 @@ function Menu() {
                     <Text color={colors.secondary} reverse={selected === 1}>
                         [A]chievement
                     </Text>
-                    <Text
-                        bold
-                        color={colors.secondary}
-                        reverse={selected === 1}
-                    >
+                    <Text bold color={colors.secondary} reverse={selected === 1}>
                         成就
                     </Text>
                 </Box>
@@ -121,11 +106,7 @@ function Menu() {
                     <Text color={colors.secondary} reverse={selected === 2}>
                         [T]hanks
                     </Text>
-                    <Text
-                        bold
-                        color={colors.secondary}
-                        reverse={selected === 2}
-                    >
+                    <Text bold color={colors.secondary} reverse={selected === 2}>
                         感谢
                     </Text>
                 </Box>
@@ -136,12 +117,7 @@ function Menu() {
 
 export default function Home() {
     return (
-        <Box
-            flexDirection="column"
-            justifyContent="center"
-            alignItems="center"
-            gap={1}
-        >
+        <Box flexDirection="column" justifyContent="center" alignItems="center" gap={1}>
             <Banner />
             <Menu />
         </Box>

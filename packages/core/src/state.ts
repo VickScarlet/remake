@@ -48,10 +48,7 @@ export interface ProfileState {
     lowest?: Properties // 历史最低属性
 }
 
-export function createState(
-    allocation: Allocation,
-    talents?: Iterable<Talent['id']>,
-): GameState {
+export function createState(allocation: Allocation, talents?: Iterable<Talent['id']>): GameState {
     return {
         props: createHLProperties(allocation),
         life: 1,
@@ -106,36 +103,34 @@ interface FlatTarget {
     profile: ProfileState
 }
 
-type FlatMapper<Key extends FlatStateKey> = (
-    state: FlatTarget,
-) => FlatState[Key]
+type FlatMapper<Key extends FlatStateKey> = (state: FlatTarget) => FlatState[Key]
 
 const FlatMappers: { [Key in FlatStateKey]: FlatMapper<Key> } = {
-    AGE: state => state.game.props.current.age,
-    CHR: state => state.game.props.current.charm,
-    INT: state => state.game.props.current.intelligence,
-    STR: state => state.game.props.current.strength,
-    MNY: state => state.game.props.current.money,
-    SPR: state => state.game.props.current.spirit,
-    HAGE: state => state.game.props.highest.age,
-    HCHR: state => state.game.props.highest.charm,
-    HINT: state => state.game.props.highest.intelligence,
-    HSTR: state => state.game.props.highest.strength,
-    HMNY: state => state.game.props.highest.money,
-    HSPR: state => state.game.props.highest.spirit,
-    LAGE: state => state.game.props.lowest.age,
-    LCHR: state => state.game.props.lowest.charm,
-    LINT: state => state.game.props.lowest.intelligence,
-    LSTR: state => state.game.props.lowest.strength,
-    LMNY: state => state.game.props.lowest.money,
-    LSPR: state => state.game.props.lowest.spirit,
-    LIF: state => state.game.life,
-    TLT: state => state.game.talents,
-    EVT: state => state.game.events,
-    TMS: state => state.profile.times,
-    AEVT: state => state.profile.events,
-    ATLT: state => state.profile.talents,
-    AACH: state => state.profile.achievements,
+    AGE: (state) => state.game.props.current.age,
+    CHR: (state) => state.game.props.current.charm,
+    INT: (state) => state.game.props.current.intelligence,
+    STR: (state) => state.game.props.current.strength,
+    MNY: (state) => state.game.props.current.money,
+    SPR: (state) => state.game.props.current.spirit,
+    HAGE: (state) => state.game.props.highest.age,
+    HCHR: (state) => state.game.props.highest.charm,
+    HINT: (state) => state.game.props.highest.intelligence,
+    HSTR: (state) => state.game.props.highest.strength,
+    HMNY: (state) => state.game.props.highest.money,
+    HSPR: (state) => state.game.props.highest.spirit,
+    LAGE: (state) => state.game.props.lowest.age,
+    LCHR: (state) => state.game.props.lowest.charm,
+    LINT: (state) => state.game.props.lowest.intelligence,
+    LSTR: (state) => state.game.props.lowest.strength,
+    LMNY: (state) => state.game.props.lowest.money,
+    LSPR: (state) => state.game.props.lowest.spirit,
+    LIF: (state) => state.game.life,
+    TLT: (state) => state.game.talents,
+    EVT: (state) => state.game.events,
+    TMS: (state) => state.profile.times,
+    AEVT: (state) => state.profile.events,
+    ATLT: (state) => state.profile.talents,
+    AACH: (state) => state.profile.achievements,
     SUM: ({ game }) => summary(game),
 }
 
@@ -153,19 +148,13 @@ export function createFlatState(game: GameState, profile: ProfileState) {
 }
 
 export function propsEffect(hlp: HLProperties, effect: Partial<Properties>) {
-    return produce(hlp, draft => {
+    return produce(hlp, (draft) => {
         for (const key in effect) {
             const prop = key as keyof Properties
             const value = effect[prop]!
             draft.current[prop] += value
-            draft.highest[prop] = Math.max(
-                draft.highest[prop],
-                draft.current[prop],
-            )
-            draft.lowest[prop] = Math.min(
-                draft.lowest[prop],
-                draft.current[prop],
-            )
+            draft.highest[prop] = Math.max(draft.highest[prop], draft.current[prop])
+            draft.lowest[prop] = Math.min(draft.lowest[prop], draft.current[prop])
         }
     })
 }
@@ -188,11 +177,7 @@ export function lowestProperties(a: Properties, b?: Properties): Properties {
     return result
 }
 
-export function nextProfile(
-    profile: ProfileState,
-    state: GameState,
-    locked?: Talent['id'][],
-) {
+export function nextProfile(profile: ProfileState, state: GameState, locked?: Talent['id'][]) {
     return {
         times: profile.times + 1,
         talents: profile.talents.union(state.talents),

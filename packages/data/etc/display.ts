@@ -9,7 +9,7 @@ export const properties = {
 }
 
 const s = (str: string) => str.split('|')
-const p = (prefix: string, arr: string[]) => arr.map(v => prefix + v)
+const p = (prefix: string, arr: string[]) => arr.map((v) => prefix + v)
 const jbase = '地狱|折磨|不佳|普通|优秀|罕见|逆天|传说'
 export const judges = {
     summary: s(jbase),

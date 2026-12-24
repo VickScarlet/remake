@@ -37,31 +37,25 @@ describe('Achievement', () => {
 
     test('next', () => {
         // 白色胶囊
-        const state = produce(
-            createState(allocation, [1001, 1002, 1103]),
-            draft => {
-                draft.props = propsEffect(draft.props, { age: 10 })
-            },
-        )
+        const state = produce(createState(allocation, [1001, 1002, 1103]), (draft) => {
+            draft.props = propsEffect(draft.props, { age: 10 })
+        })
         const result = next(state, profile)
         expect(result.state.props.current.age).toBe(10) // 十岁
         expect(result.state.events).toContain(10588) // 无事发生
     })
 
     test('summary', () => {
-        const state = produce(
-            createState(allocation, [1001, 1111, 1130]),
-            draft => {
-                draft.props = propsEffect(draft.props, {
-                    charm: 1000,
-                    intelligence: 1000,
-                    strength: 1000,
-                    money: 1000,
-                    spirit: 1000,
-                    age: 501,
-                })
-            },
-        )
+        const state = produce(createState(allocation, [1001, 1111, 1130]), (draft) => {
+            draft.props = propsEffect(draft.props, {
+                charm: 1000,
+                intelligence: 1000,
+                strength: 1000,
+                money: 1000,
+                spirit: 1000,
+                age: 501,
+            })
+        })
         const result = summary(state, profile)
         const s = stateSummary(state)
         expect(s).toBeGreaterThan(10000) // 总评大于10000
@@ -73,19 +67,16 @@ describe('Achievement', () => {
 
     test('end', () => {
         const p = { ...profile, times: 500, talents: new Set([1002, 1003]) }
-        const state = produce(
-            createState(allocation, [1001, 1111, 1130]),
-            draft => {
-                draft.props = propsEffect(draft.props, {
-                    charm: 1000,
-                    intelligence: 1000,
-                    strength: 1000,
-                    money: 1000,
-                    spirit: 1000,
-                    age: 501,
-                })
-            },
-        )
+        const state = produce(createState(allocation, [1001, 1111, 1130]), (draft) => {
+            draft.props = propsEffect(draft.props, {
+                charm: 1000,
+                intelligence: 1000,
+                strength: 1000,
+                money: 1000,
+                spirit: 1000,
+                age: 501,
+            })
+        })
         const result = end(state, p)
         expect(result.profile.achievements).toContain(101) // 既视感
         expect(result.profile.achievements).toContain(102) // 孟婆愁

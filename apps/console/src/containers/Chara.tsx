@@ -19,14 +19,10 @@ function Details({ detail }: { detail: BaseChara }) {
     return (
         <Box flexDirection="column" gap={1}>
             <Box justifyContent="space-around">
-                {keys(props).map(key => {
+                {keys(props).map((key) => {
                     const color = grades[judgeGradeByValue(key, props[key])]
                     return (
-                        <Box
-                            key={key}
-                            flexDirection="column"
-                            alignItems="center"
-                        >
+                        <Box key={key} flexDirection="column" alignItems="center">
                             <Text color={color} bold>
                                 {properties[key]}
                             </Text>
@@ -38,7 +34,7 @@ function Details({ detail }: { detail: BaseChara }) {
                 })}
             </Box>
             <Box flexDirection="column">
-                {detail.talent.map(id => (
+                {detail.talent.map((id) => (
                     <Talent key={id} id={id} />
                 ))}
             </Box>
@@ -53,7 +49,7 @@ function Unique({ selected }: UniqueProps) {
     const { isFocused } = useAppFocus()
     const [unique, generator] = useUniqueGenerator()
     useInput(
-        input => {
+        (input) => {
             if (!selected) return
             if (unique) return
             if (input === ' ' || input.toUpperCase() === 'G') generator()
@@ -124,12 +120,9 @@ export function Chara() {
     const [picked, picker] = useCharaPicker()
     const submit = useCharaSubmit()
     const selected = useSelect(
-        Array.from(
-            { length: characters.length + (unique ? 1 : 0) },
-            (_id, index) => ({
-                key: KEYS[index],
-            }),
-        ),
+        Array.from({ length: characters.length + (unique ? 1 : 0) }, (_id, index) => ({
+            key: KEYS[index],
+        })),
         { disableEnterConfirm: true, disableSpaceConfirm: true, isActive },
     )
     const handleSubmit = () => {

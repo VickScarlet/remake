@@ -10,16 +10,11 @@ import { Box, Text, type BoxProps } from '@/components'
 import { ScrollView } from 'ink-scroll-view'
 import { colors } from '@/style'
 
-const groups = Map.groupBy(specialThanks, item => item.group)
+const groups = Map.groupBy(specialThanks, (item) => item.group)
 
 export function Person({ item, ...rest }: { item: SpecialThanks } & BoxProps) {
     return (
-        <Box
-            flexDirection="column"
-            borderStyle="single"
-            borderColor={item.color}
-            {...rest}
-        >
+        <Box flexDirection="column" borderStyle="single" borderColor={item.color} {...rest}>
             <Text color={item.color} bold>
                 {item.name}
             </Text>
@@ -43,7 +38,7 @@ export function Thanks() {
     const group2 = useMemo(() => shuffle(groups.get(Group.G2) ?? []), [])
     useInput(
         (input, key) => {
-            if (key.tab) return setSelected(prev => (prev === 0 ? 1 : 0))
+            if (key.tab) return setSelected((prev) => (prev === 0 ? 1 : 0))
             if (key.leftArrow) return setSelected(0)
             if (key.rightArrow) return setSelected(1)
             if (key.return || key.backspace || input === ' ') goHome()

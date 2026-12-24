@@ -121,7 +121,7 @@ export const useNext = () => {
         setState(s)
         const { age: _, ...props } = s.props.current
         const log = { ...result, props }
-        setLogs(prev => [...prev, log])
+        setLogs((prev) => [...prev, log])
         if (s.life <= 0) {
             endRef.current = true
             setEnded(true)
@@ -156,7 +156,7 @@ export const useEnd = () => {
     const [locked, setLocked] = useState<Set<Talent['id']>>(new Set())
     const picker = useCallback(
         (talent: Talent['id']) => {
-            setLocked(prev => {
+            setLocked((prev) => {
                 if (!isClassic) return prev
                 if (prev.has(talent)) {
                     const next = new Set(prev)
@@ -173,13 +173,8 @@ export const useEnd = () => {
         [lock, isClassic, setLocked],
     )
     const ender = useCallback(() => {
-        if (!state)
-            throw new Error('Game state is not available or already ended.')
-        const l = isClassic
-            ? locked.size > 0
-                ? Array.from(locked)
-                : undefined
-            : profile.locked
+        if (!state) throw new Error('Game state is not available or already ended.')
+        const l = isClassic ? (locked.size > 0 ? Array.from(locked) : undefined) : profile.locked
         const result = end(state, profile, l)
         setStep(Step.Idle)
         setProfile(result.profile)

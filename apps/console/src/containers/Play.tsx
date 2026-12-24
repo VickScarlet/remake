@@ -31,7 +31,7 @@ function LogTalent({ id }: { id: number }) {
 
 function LogTalents({ items }: { items: number[] }) {
     if (items.length === 0) return null
-    const els = items.map(id => <LogTalent key={id} id={id} />)
+    const els = items.map((id) => <LogTalent key={id} id={id} />)
     return <Box flexDirection="column">{els}</Box>
 }
 
@@ -68,9 +68,7 @@ function LogEvent({ id, post, index }: LogEventProps) {
 
 function LogEvents({ items, index }: { items: number[]; index: number }) {
     const last = items.length - 1
-    const els = items.map((id, i) => (
-        <LogEvent key={id} id={id} post={i == last} index={index} />
-    ))
+    const els = items.map((id, i) => <LogEvent key={id} id={id} post={i == last} index={index} />)
     return <Box flexDirection="column">{els}</Box>
 }
 
@@ -93,7 +91,7 @@ function LogAchievement({ id }: { id: number }) {
 
 function LogAchievements({ items }: { items: number[] }) {
     if (items.length === 0) return null
-    const els = items.map(id => <LogAchievement key={id} id={id} />)
+    const els = items.map((id) => <LogAchievement key={id} id={id} />)
     return <Box flexDirection="column">{els}</Box>
 }
 
@@ -235,12 +233,7 @@ export function Play() {
                     )}
                 </Box>
             </Box>
-            <Box
-                flexDirection="column"
-                height="100%"
-                minWidth={40}
-                maxWidth={70}
-            >
+            <Box flexDirection="column" height="100%" minWidth={40} maxWidth={70}>
                 <ScrollView
                     ref={logRef}
                     height="100%"

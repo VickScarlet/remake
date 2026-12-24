@@ -75,8 +75,7 @@ export const transformers = {
         if (!val) return
         for (const key in val) {
             val[key] = Number(val[key])
-            if (isNaN(val[key]))
-                throw new Error(`Invalid property value: ${key}=${val[key]}`)
+            if (isNaN(val[key])) throw new Error(`Invalid property value: ${key}=${val[key]}`)
         }
         return val
     },
@@ -86,8 +85,7 @@ export const transformers = {
             val.talent = val.talent.map((v: string | number) => {
                 if (typeof v === 'number') return [v, 1]
                 const [talent, weight] = v.split('*').map(Number)
-                if (talent == null || isNaN(talent))
-                    throw new Error(`Invalid talent value: ${v}`)
+                if (talent == null || isNaN(talent)) throw new Error(`Invalid talent value: ${v}`)
                 if (weight != null && isNaN(weight))
                     throw new Error(
                         `Invalid weight value: ${v} ${JSON.stringify({ talent, weight })}`,

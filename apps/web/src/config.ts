@@ -1,12 +1,10 @@
 import type { Config } from '@remake/hooks'
 export const dev = {} as Record<string, any>
 if (import.meta.env.MODE === 'development') {
-    new URLSearchParams(window.location.search)
-        .entries()
-        .forEach(([key, value]) => {
-            if (key !== 'locked') return (dev[key] = Number(value))
-            dev[key] = value.split(',').map(v => Number(v))
-        })
+    new URLSearchParams(window.location.search).entries().forEach(([key, value]) => {
+        if (key !== 'locked') return (dev[key] = Number(value))
+        dev[key] = value.split(',').map((v) => Number(v))
+    })
 }
 //
 export const Features = dev.features ?? 1
@@ -96,11 +94,11 @@ export function judgeGradeByValue(key: Judges, value: number) {
 
 // 天赋抽取概率加成
 export const PullRateAdditions: Config['pull']['rate']['additions'] = {
-    times: value => {
+    times: (value) => {
         const level = judge('times', value)
         return new Map([[2, { mode: 'multiply', value: level + 1 } as const]])
     },
-    achievements: value => {
+    achievements: (value) => {
         const level = judge('achievements', value.size)
         return new Map([[3, { mode: 'multiply', value: level + 1 } as const]])
     },
@@ -109,10 +107,7 @@ export const PullRateAdditions: Config['pull']['rate']['additions'] = {
 // 权重生成器
 function wg(s: number, e: number) {
     const length = e - s + 1
-    return Array.from(
-        { length },
-        (_, i) => [s + i, Math.min(i + 1, length - i)] as const,
-    )
+    return Array.from({ length }, (_, i) => [s + i, Math.min(i + 1, length - i)] as const)
 }
 // 唯一角色属性分配权重
 export const UniquePropWeight = wg(0, 10)

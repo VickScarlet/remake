@@ -8,8 +8,8 @@ import type { TriggerResult } from './game'
 
 const Grades: TalentGrade[] = [0, 1, 2, 3] as const
 const GradeMap = Map.groupBy(
-    talents.keys().filter(t => !talents.get(t)!.exclusive),
-    t => talents.get(t)!.grade,
+    talents.keys().filter((t) => !talents.get(t)!.exclusive),
+    (t) => talents.get(t)!.grade,
 )
 
 export const count = talents.size
@@ -20,19 +20,14 @@ export type PullRateAddition = {
     value: number
 }
 export type PullRateAdditions = {
-    [key in keyof ProfileState]?: (
-        value: ProfileState[key],
-    ) => Map<TalentGrade, PullRateAddition>
+    [key in keyof ProfileState]?: (value: ProfileState[key]) => Map<TalentGrade, PullRateAddition>
 }
 export interface RateOptions {
     base: PullRate
     additions: PullRateAdditions
 }
-const AddidtionInit = Grades.map(g => [g, 1]) as [TalentGrade, number][]
-function talentRateWithAddition(
-    { base, additions }: RateOptions,
-    profile: ProfileState,
-) {
+const AddidtionInit = Grades.map((g) => [g, 1]) as [TalentGrade, number][]
+function talentRateWithAddition({ base, additions }: RateOptions, profile: ProfileState) {
     const rate = new Map(AddidtionInit)
     for (const [key, getAddition] of Object.entries(additions)) {
         const value = profile[key as keyof ProfileState]
@@ -58,16 +53,10 @@ export interface PullOptions {
     rate: RateOptions
 }
 
-export function pull(
-    options: PullOptions,
-    profile: ProfileState,
-    rng?: RNG,
-): Talent['id'][] {
-    const rate = Array.from(
-        talentRateWithAddition(options.rate, profile).entries(),
-    )
+export function pull(options: PullOptions, profile: ProfileState, rng?: RNG): Talent['id'][] {
+    const rate = Array.from(talentRateWithAddition(options.rate, profile).entries())
     const result = []
-    const map = new Map(Grades.map(g => [g, new Set(GradeMap.get(g))]))
+    const map = new Map(Grades.map((g) => [g, new Set(GradeMap.get(g))]))
     if (profile.locked) {
         result.push(...profile.locked)
         if (result.length >= options.count) return result
@@ -116,7 +105,7 @@ function chainReplace(t: Talent['id'], ts: Set<Talent['id']>, rng?: RNG) {
         })
         picked = pickWeight(filtered, rng)
     } else if (r.grade) {
-        const filtered = GradeMap.get(r.grade)!.filter(id => {
+        const filtered = GradeMap.get(r.grade)!.filter((id) => {
             if (ts.has(id)) return false
             return exclude(id, ts) == null
         })
@@ -135,17 +124,14 @@ export interface ReplacementResult {
     chains: Map<Talent['id'], Talent['id'][]>
 }
 
-export function replacement(
-    list: Iterable<Talent['id']>,
-    rng?: RNG,
-): ReplacementResult {
+export function replacement(list: Iterable<Talent['id']>, rng?: RNG): ReplacementResult {
     const set = new Set(list)
     const chains = new Map() as ReplacementResult['chains']
     for (const talent of list) {
         const chain = chainReplace(talent, set, rng)
         if (!chain) continue
         chains.set(talent, chain)
-        chain.forEach(t => set.add(t))
+        chain.forEach((t) => set.add(t))
     }
     return { talents: set, chains }
 }
@@ -160,9 +146,7 @@ export interface AdditionalPoints {
     points: number
 }
 
-export function additionalPoints(
-    list: Iterable<Talent['id']>,
-): AdditionalPoints {
+export function additionalPoints(list: Iterable<Talent['id']>): AdditionalPoints {
     const source: AdditionalPoint[] = []
     let total = 0
     for (const id of list) {
@@ -196,7 +180,7 @@ export function trigger(
         triggers.push(talent)
     }
     if (triggers.length === 0) return { state, triggers }
-    const newState = produce(state, draft => {
+    const newState = produce(state, (draft) => {
         for (const talent of triggers) {
             const times = draft.talentTriggers.get(talent) ?? 0
             draft.talentTriggers.set(talent, times + 1)

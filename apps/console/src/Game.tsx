@@ -34,8 +34,7 @@ export function Container() {
 
 /* prettier-ignore */
 const Loading = () => <Text>载入中...</Text>
-const Saving = ({ active }: { active: boolean }) =>
-    active && <Text>保存中...</Text>
+const Saving = ({ active }: { active: boolean }) => active && <Text>保存中...</Text>
 const Escape = ({ onCancel }: { onCancel?: () => void }) => {
     const app = useApp()
     const selected = useSelect([
@@ -89,7 +88,7 @@ export function GameContainer() {
         }
     }, [showEscape, focus])
     useInput((_input, key) => {
-        if (key.escape) setShowEscape(prev => !prev)
+        if (key.escape) setShowEscape((prev) => !prev)
     })
     return (
         <Box

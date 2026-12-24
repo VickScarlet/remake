@@ -8,7 +8,7 @@ export const updateThemeColor = () => {
     const end = Date.now() + 300
     const update = () => {
         const { backgroundColor } = getComputedStyle(element)
-        metas.forEach(meta => meta.setAttribute('content', backgroundColor))
+        metas.forEach((meta) => meta.setAttribute('content', backgroundColor))
         if (Date.now() < end) requestAnimationFrame(update)
     }
     requestAnimationFrame(update)
@@ -46,13 +46,7 @@ export function ThemeToggle() {
             >
                 <defs>
                     <mask id="ios-fail-proof-mask">
-                        <rect
-                            x="0"
-                            y="0"
-                            width="24"
-                            height="24"
-                            fill="#ffffff"
-                        />
+                        <rect x="0" y="0" width="24" height="24" fill="#ffffff" />
                         <g className="mask-cutter-group">
                             <circle cx="18" cy="5" r="7" fill="#000000" />
                         </g>

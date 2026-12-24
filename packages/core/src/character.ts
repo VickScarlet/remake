@@ -50,7 +50,7 @@ export function pullChara(
     const picked = new Set<Character['id']>()
     for (let i = 0; i < count; i++) {
         const weightMap = deriveWeightMap(tms.times + i, knife, drawns)
-        picked.forEach(id => weightMap.delete(id))
+        picked.forEach((id) => weightMap.delete(id))
         const id = pickWeight(Array.from(weightMap.entries()), rng)!
         picked.add(id)
         drawns.set(id, (drawns.get(id) ?? 0) + 1)
@@ -68,9 +68,7 @@ function deriveWeightMap(
 ): Map<Character['id'], number> {
     const max = Math.max(0, ...drawns.values())
     const base = times - knife * Math.floor((times - max) / (knife || 1)) || 1
-    return new Map(
-        Array.from(characters.keys(), id => [id, base - (drawns.get(id) ?? 0)]),
-    )
+    return new Map(Array.from(characters.keys(), (id) => [id, base - (drawns.get(id) ?? 0)]))
 }
 
 export function charaPropToBaseAlloc(props: CharacterProperty): BaseAlloc {

@@ -66,12 +66,7 @@ export function Achv() {
                 <Text reverse>[↵]Enter</Text>
                 <Text reverse>返回</Text>
             </Box>
-            <ScrollView
-                ref={scrollRef}
-                height="100%"
-                maxWidth={70}
-                flexDirection="column"
-            >
+            <ScrollView ref={scrollRef} height="100%" maxWidth={70} flexDirection="column">
                 <Box flexDirection="column" flexShrink={0}>
                     <Box
                         justifyContent="center"
@@ -153,12 +148,8 @@ export function Achv() {
                     </Box>
                     <Box flexDirection="column">
                         {chunksMap(sorted, 3, (chunks, index) => (
-                            <Box
-                                key={index}
-                                gap={1}
-                                justifyContent="space-between"
-                            >
-                                {chunks.map(item => (
+                            <Box key={index} gap={1} justifyContent="space-between">
+                                {chunks.map((item) => (
                                     <AchievementItem
                                         key={item.id}
                                         id={item.id}

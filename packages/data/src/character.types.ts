@@ -31,8 +31,7 @@ export const transformers = {
             throw new Error(`Invalid property value: ${JSON.stringify(val)}`)
         for (const key of ['CHR', 'INT', 'STR', 'MNY']) {
             val[key] = Number(val[key])
-            if (isNaN(val[key]))
-                throw new Error(`Invalid property value: ${key}=${val[key]}`)
+            if (isNaN(val[key])) throw new Error(`Invalid property value: ${key}=${val[key]}`)
         }
         return val
     },

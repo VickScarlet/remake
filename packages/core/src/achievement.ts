@@ -6,10 +6,7 @@ import { check } from '@remake/condition'
 import { produce } from 'immer'
 import type { TriggerResult } from './game'
 
-const OpportunityMap = Map.groupBy(
-    achievements.keys(),
-    a => achievements.get(a)!.opportunity,
-)
+const OpportunityMap = Map.groupBy(achievements.keys(), (a) => achievements.get(a)!.opportunity)
 
 export function trigger(
     opportunity: AchievementOpportunity,
@@ -17,13 +14,13 @@ export function trigger(
     profile: ProfileState,
 ): TriggerResult<Achievement['id']> {
     const flatState = createFlatState(state, profile)
-    const triggers = OpportunityMap.get(opportunity)!.filter(a => {
+    const triggers = OpportunityMap.get(opportunity)!.filter((a) => {
         if (state.achievements.has(a)) return false
         if (profile.achievements.has(a)) return false
         const { condition } = achievements.get(a)!
         return check(flatState, condition)
     })
-    const newState = produce(state, draft => {
+    const newState = produce(state, (draft) => {
         draft.achievements = new Set([...draft.achievements, ...triggers])
     })
     return { state: newState, triggers }

@@ -11,10 +11,7 @@ enableMapSet()
 /**
  * 核心递归辅助函数：从多维语法树节点中提取所有属性名
  */
-function extractKeysFromNode(
-    node: ConditionNode,
-    properties: Set<keyof FlatState>,
-) {
+function extractKeysFromNode(node: ConditionNode, properties: Set<keyof FlatState>) {
     if (Array.isArray(node)) {
         for (const subNode of node) {
             extractKeysFromNode(subNode, properties)
@@ -77,7 +74,7 @@ describe('State', () => {
 
         if (unmappedKeys.size > 0) {
             console.error('\n❌ 发现事件配置表存在未定义的 Property 键名：')
-            unmappedKeys.forEach(msg => console.error(msg))
+            unmappedKeys.forEach((msg) => console.error(msg))
         }
 
         expect(unmappedKeys.size).toBe(0)
@@ -103,7 +100,7 @@ describe('State', () => {
 
         if (unmappedKeys.size > 0) {
             console.error('\n❌ 发现天赋配置表存在未定义的 Property 键名：')
-            unmappedKeys.forEach(msg => console.error(msg))
+            unmappedKeys.forEach((msg) => console.error(msg))
         }
 
         expect(unmappedKeys.size).toBe(0)
@@ -129,7 +126,7 @@ describe('State', () => {
 
         if (unmappedKeys.size > 0) {
             console.error('\n❌ 发现成就配置表存在未定义的 Property 键名：')
-            unmappedKeys.forEach(msg => console.error(msg))
+            unmappedKeys.forEach((msg) => console.error(msg))
         }
 
         expect(unmappedKeys.size).toBe(0)
@@ -203,9 +200,7 @@ describe('State', () => {
         expect(flatState['AEVT']).toEqual(profile.events)
         expect(flatState['ATLT']).toEqual(profile.talents)
         expect(flatState['AACH']).toEqual(profile.achievements)
-        expect(flatState['SUM']).toBe(
-            Math.floor((22 + 23 + 24 + 25 + 26) * 2 + 21 / 2),
-        )
+        expect(flatState['SUM']).toBe(Math.floor((22 + 23 + 24 + 25 + 26) * 2 + 21 / 2))
     })
 
     const allocation = {

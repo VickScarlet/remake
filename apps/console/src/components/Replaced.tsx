@@ -10,7 +10,7 @@ export function Replaced({ id, chains }: TalentProps) {
     return (
         <Box flexDirection="column">
             <Talent id={id} flexGrow={1} marginRight={2} />
-            {chains?.map(id => {
+            {chains?.map((id) => {
                 const talent = talents.get(id)
                 if (!talent) return null
                 return (

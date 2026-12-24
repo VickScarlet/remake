@@ -14,8 +14,5 @@ export const useProfile = () => {
 
 export const useProfileInject = () => {
     const setProfile = useSetAtom(profileAtom)
-    return useCallback(
-        (profile: ProfileState) => setProfile(profile),
-        [setProfile],
-    )
+    return useCallback((profile: ProfileState) => setProfile(profile), [setProfile])
 }

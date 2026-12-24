@@ -2,19 +2,14 @@ if (localStorage.getItem('version') !== '3.0.0') {
     const times = parseInt(localStorage.getItem('times') || '0')
     if (times) {
         const achievements = (
-            JSON.parse(localStorage.getItem('ACHV') || '[]') as [
-                number,
-                number,
-            ][]
+            JSON.parse(localStorage.getItem('ACHV') || '[]') as [number, number][]
         )
             .sort((a, b) => a[1] - b[1])
             .map(([id]) => id)
         const events = JSON.parse(localStorage.getItem('AEVT') || '[]')
         const talents = JSON.parse(localStorage.getItem('ATLT') || '[]')
         const profile = { times, achievements, events, talents } as any
-        const lockedTalents = JSON.parse(
-            localStorage.getItem('extendTalent') || 'null',
-        )
+        const lockedTalents = JSON.parse(localStorage.getItem('extendTalent') || 'null')
         if (lockedTalents) profile.locked = [lockedTalents]
         localStorage.setItem('profile', JSON.stringify(profile))
         localStorage.removeItem('times')

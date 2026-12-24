@@ -29,7 +29,7 @@ describe('Talent', () => {
     } as PullOptions
 
     test('pull external', () => {
-        const p = produce(profile, draft => {
+        const p = produce(profile, (draft) => {
             draft.locked = [1001]
         })
         const result = pull(options, p)
@@ -38,7 +38,7 @@ describe('Talent', () => {
     })
 
     test('pull rate', () => {
-        const opts = produce(options, draft => {
+        const opts = produce(options, (draft) => {
             draft.rate.additions = {
                 times: () =>
                     new Map([
@@ -50,7 +50,7 @@ describe('Talent', () => {
             }
         })
         const result = pull(opts, profile)
-        expect(result.some(id => talents.get(id)?.grade === 3)).toBe(true)
+        expect(result.some((id) => talents.get(id)?.grade === 3)).toBe(true)
     })
 
     test('exclude', () => {
@@ -77,7 +77,7 @@ describe('Talent', () => {
         expect(result.chains.get(talent)).toBeDefined()
         const source = talents.get(talent)!.replacement!.talent!
         const replaced = result.chains.get(talent)!.at(0)!
-        expect(source.map(t => t[0])).toContain(replaced)
+        expect(source.map((t) => t[0])).toContain(replaced)
     })
 
     test('replacement grade [橙色转盘]', () => {

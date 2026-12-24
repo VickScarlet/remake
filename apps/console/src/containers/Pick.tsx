@@ -15,8 +15,7 @@ function Pull({ action }: PullProps) {
     const { isFocused } = useAppFocus()
     useInput(
         (input, key) => {
-            if (key.return || input === ' ' || input.toLowerCase() === 'p')
-                action()
+            if (key.return || input === ' ' || input.toLowerCase() === 'p') action()
         },
         { isActive: isFocused('main') },
     )
@@ -56,9 +55,7 @@ function TalentPick({ pulled }: TalentPickProps) {
         })),
         { disableEnterConfirm: true, isActive },
     )
-    const msg = enabled
-        ? '[↵]Enter 下一步'
-        : `请选取 ${min == max ? min : `${min}~${max}`} 个天赋`
+    const msg = enabled ? '[↵]Enter 下一步' : `请选取 ${min == max ? min : `${min}~${max}`} 个天赋`
     const handleSubmit = () => {
         if (enabled) return submit()
         // toastMsg(msg, 'pick-toast')
@@ -71,11 +68,7 @@ function TalentPick({ pulled }: TalentPickProps) {
     )
     return (
         <Box flexDirection="column" gap={1}>
-            <Box
-                justifyContent="center"
-                selected
-                selectedColor={colors.primary}
-            >
+            <Box justifyContent="center" selected selectedColor={colors.primary}>
                 <Text bold reverse>
                     [␣]Space 选择天赋
                 </Text>
@@ -108,9 +101,7 @@ function TalentPick({ pulled }: TalentPickProps) {
 export function Pick() {
     const [pulled, puller] = useTalentPuller()
     if (!pulled) return <Pull action={puller} />
-    const ps = dev.locked
-        ? Array.from(new Set([...dev.locked, ...pulled]))
-        : pulled
+    const ps = dev.locked ? Array.from(new Set([...dev.locked, ...pulled])) : pulled
     return <TalentPick pulled={ps} />
 }
 export default Pick

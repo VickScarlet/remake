@@ -58,10 +58,7 @@ export function check(property: PropertyContainer, condition: string): boolean {
 /**
  * 递归计算已解析出来的多维语法树结果
  */
-function checkParsedConditions(
-    property: PropertyContainer,
-    conditions: ConditionNode,
-): boolean {
+function checkParsedConditions(property: PropertyContainer, conditions: ConditionNode): boolean {
     // 如果已经剥离到了最底层的纯字符串表达式（如 'AGE>10'），直接移交核心原子判定器
     if (!Array.isArray(conditions)) {
         return checkProp(property, conditions)
@@ -111,8 +108,7 @@ function checkProp(property: PropertyContainer, condition: string): boolean {
     const d = condition.substring(i, length)
 
     const propData = property[prop]
-    const conditionData: number | any[] =
-        d[0] === '[' ? JSON.parse(d) : Number(d)
+    const conditionData: number | any[] = d[0] === '[' ? JSON.parse(d) : Number(d)
 
     switch (symbol) {
         case '>':

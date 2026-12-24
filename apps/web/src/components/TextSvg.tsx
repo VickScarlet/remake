@@ -15,11 +15,7 @@ export function TextSvg({ text, className }: Readonly<Props>) {
         setHeight(height)
     }, [text, className, textRef])
     return (
-        <svg
-            className={className}
-            fill="currentColor"
-            viewBox={`0 0 ${width} ${height}`}
-        >
+        <svg className={className} fill="currentColor" viewBox={`0 0 ${width} ${height}`}>
             <text
                 ref={textRef}
                 fontSize={10}

@@ -34,7 +34,7 @@ export function Alloc() {
     const focus = useAppFocus()
     const isActive = focus.isFocused('main')
     const selected = useSelect(
-        keys(alloc).map(key => ({ key: KEYS[key][0] })),
+        keys(alloc).map((key) => ({ key: KEYS[key][0] })),
         {
             horizontal: true,
             disableEnterConfirm: true,
@@ -50,7 +50,7 @@ export function Alloc() {
     useInput(
         (input, key) => {
             if (input.toLowerCase() === 'r') return random()
-            if (input.toLowerCase() === 'l') return setShowDetail(prev => !prev)
+            if (input.toLowerCase() === 'l') return setShowDetail((prev) => !prev)
             if (key.return || input === ' ') return handleNext()
             const s = keys(alloc)[selected]
             if (!s) return
@@ -69,16 +69,12 @@ export function Alloc() {
     return (
         <Box flexDirection="column" gap={1} marginLeft={2}>
             <Box flexDirection="column">
-                {Array.from(picked, id => (
+                {Array.from(picked, (id) => (
                     <Replaced key={id} id={id} chains={chains.get(id)} />
                 ))}
             </Box>
             {showDetail && (
-                <Box
-                    flexDirection="column"
-                    marginRight={2}
-                    backgroundColor={colors.info}
-                >
+                <Box flexDirection="column" marginRight={2} backgroundColor={colors.info}>
                     <Box justifyContent="space-between">
                         <Text reverse>{isClassic ? '基础' : '固定'}</Text>
                         <Box width={7} justifyContent="space-between">
@@ -88,9 +84,7 @@ export function Alloc() {
                     </Box>
                     {source.map(({ talent, points }) => (
                         <Box key={talent} justifyContent="space-between">
-                            <Text reverse>
-                                {talents.get(talent)?.name ?? talent}
-                            </Text>
+                            <Text reverse>{talents.get(talent)?.name ?? talent}</Text>
                             <Box width={7} justifyContent="space-between">
                                 <Text reverse>[</Text>
                                 <Text reverse>{points} ]</Text>

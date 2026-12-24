@@ -33,7 +33,7 @@ export function useSelect(items: Select[], options: UseSelectOptions = {}) {
             return
         }
         if (options.horizontal ? key.leftArrow : key.upArrow) {
-            setSelected(prev => {
+            setSelected((prev) => {
                 let next = prev === 0 ? items.length - 1 : prev - 1
                 while (items[next]?.disabled) {
                     next = next === 0 ? items.length - 1 : next - 1
@@ -44,7 +44,7 @@ export function useSelect(items: Select[], options: UseSelectOptions = {}) {
             return
         }
         if (key.tab || (options.horizontal ? key.rightArrow : key.downArrow)) {
-            setSelected(prev => {
+            setSelected((prev) => {
                 let next = prev === items.length - 1 ? 0 : prev + 1
                 while (items[next]?.disabled) {
                     next = next === items.length - 1 ? 0 : next + 1

@@ -7,10 +7,7 @@ describe('Character', () => {
     const sum = (map: Map<any, number>) =>
         Array.from(map.values()).reduce((acc, val) => acc + val, 0)
     test('pull', () => {
-        let result = pullChara(
-            { count: 10, knife: 10 },
-            { times: 0, drawns: new Map() },
-        )
+        let result = pullChara({ count: 10, knife: 10 }, { times: 0, drawns: new Map() })
         expect(result.characters).not.toContainValue(null)
         expect(result.characters.length).toBe(10)
         expect(result.times.times).toBe(10)
@@ -34,10 +31,7 @@ describe('Character', () => {
 
     const wr = (s: number, e: number) => {
         const length = e - s + 1
-        return Array.from(
-            { length },
-            (_, i) => [s + i, Math.min(i + 1, length - i)] as const,
-        )
+        return Array.from({ length }, (_, i) => [s + i, Math.min(i + 1, length - i)] as const)
     }
 
     test('unique', () => {

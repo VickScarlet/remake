@@ -17,9 +17,7 @@ export default function SBox({
 }: SBoxProps) {
     return (
         <Box
-            backgroundColor={
-                selected ? (selectedColor ?? colors.primary) : backgroundColor
-            }
+            backgroundColor={selected ? (selectedColor ?? colors.primary) : backgroundColor}
             borderBackgroundColor={borderBackgroundColor ?? colors.background}
             {...rest}
         ></Box>

@@ -23,7 +23,7 @@ function AllocInput(props: AllocInputProps) {
                 className="font-mono"
                 type="number"
                 value={props.point}
-                onChange={e => props.onChange(Number(e.target.value))}
+                onChange={(e) => props.onChange(Number(e.target.value))}
             />
             <button onClick={() => props.onChange(props.point + 1)}>+</button>
         </div>
@@ -73,7 +73,7 @@ export function Alloc() {
     return (
         <div className="screen point-allocation">
             <ul className="talent-list">
-                {Array.from(picked, id => (
+                {Array.from(picked, (id) => (
                     <li key={id}>
                         <Replaced id={id} chains={chains.get(id)} />
                     </li>
@@ -82,37 +82,24 @@ export function Alloc() {
             <ul className={`alloc ${isClassic ? 'classic' : 'modify'}`}>
                 <li className={`left left-${left}`}>
                     <span className="name">剩余点数</span>
-                    <button
-                        className="font-mono"
-                        onClick={() => setShowDetail(!showDetail)}
-                    >
+                    <button className="font-mono" onClick={() => setShowDetail(!showDetail)}>
                         {left}
                     </button>
-                    {showDetail && (
-                        <PointsDetail
-                            base={base}
-                            source={source}
-                            fixed={!isClassic}
-                        />
-                    )}
+                    {showDetail && <PointsDetail base={base} source={source} fixed={!isClassic} />}
                 </li>
-                {keys(alloc).map(key => (
+                {keys(alloc).map((key) => (
                     <li
                         key={key}
                         className={`property grade-${judgeGradeByValue(key, final[key])}`}
                     >
                         <span className="name">
                             {properties[key]}
-                            {!isClassic && (
-                                <span className="font-mono">[{ba[key]}]</span>
-                            )}
+                            {!isClassic && <span className="font-mono">[{ba[key]}]</span>}
                         </span>
-                        {!isClassic && (
-                            <span className="font-mono">{final[key]}</span>
-                        )}
+                        {!isClassic && <span className="font-mono">{final[key]}</span>}
                         <AllocInput
                             point={alloc[key]}
-                            onChange={value => allocator(key, value)}
+                            onChange={(value) => allocator(key, value)}
                         />
                     </li>
                 ))}
@@ -121,10 +108,7 @@ export function Alloc() {
                 <button className="secondary" onClick={() => random()}>
                     随机分配
                 </button>
-                <button
-                    className={left ? 'error' : 'primary'}
-                    onClick={handleNext}
-                >
+                <button className={left ? 'error' : 'primary'} onClick={handleNext}>
                     开始新人生
                 </button>
             </div>
