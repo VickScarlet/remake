@@ -10,11 +10,7 @@ export default defineConfig({
             version: '19',
         },
     },
-    ignorePatterns: [
-        '**/dist/**',
-        '**/node_modules/**',
-        'thirdparty/**/lib/**',
-    ],
+    ignorePatterns: ['**/dist/**', '**/node_modules/**', 'thirdparty/**/lib/**'],
     rules: {
         'typescript/unbound-method': 'off',
     },
